@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Student Marks Calculator</h1>
+
+    <button onclick="calculateMarks()">
+        Calculate Result
+    </button>
+
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Total Marks</th>
+                <th>Average</th>
+            </tr>
+        </thead>
+
+        <tbody id="result">
+        </tbody>
+    </table>
+
+
+<script>
+
+function calculateMarks() {
+
+    // Array of student objects
+    let students = [
+        {
+            name: "John",
+            marks: [80, 75, 90]
+        },
+
+        {
+            name: "Anita",
+            marks: [85, 90, 95]
+        },
+
+        {
+            name: "Rahul",
+            marks: [70, 65, 80]
+        }
+    ];
+
+
+    let output = "";
+
+    // Calculate total and average
+    students.forEach(function(student) {
+
+        let total = 0;
+
+        student.marks.forEach(function(mark) {
+            total += mark;
+        });
+
+        let average = total / student.marks.length;
+
+
+        output += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${total}</td>
+            <td>${average.toFixed(2)}</td>
+        </tr>
+        `;
+
+    });
+
+
+    document.getElementById("result").innerHTML = output;
+
+}
+
+</script>
+
+
+</body>
+</html>
